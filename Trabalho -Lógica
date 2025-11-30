@@ -1,0 +1,56 @@
+##Gerenciador de contas
+
+contas = {}
+# O saldo será um dicionário onde a chave é o nome do titular e o valor é o saldo.
+saldo = {
+    "Joao": 100.00,
+    "Maria": 250.50
+}
+
+print("Bem-vindo ao gerenciador de contas!")
+
+class Conta:
+    def __init__(self, titular, valor, tipo_conta):
+        self.titular = titular
+        self.valor = valor
+        self.tipo_conta = tipo_conta
+
+    def pagar_conta(self):
+        # Verifica se o titular da conta existe no dicionário de saldos
+        if self.titular not in saldo:
+            print(f"Erro: Titular '{self.titular}' não encontrado no registro de saldos.")
+            return
+
+        # Verifica se o saldo é suficiente para pagar a conta
+        if saldo[self.titular] >= self.valor:
+            # Subtrai o valor da conta do saldo do titular
+            saldo[self.titular] -= self.valor
+            print(f"Conta de {self.tipo_conta} no valor de R${self.valor:.2f} paga por {self.titular}.")
+            print(f"Novo saldo de {self.titular}: R${saldo[self.titular]:.2f}")
+        else:
+            print(f"Saldo insuficiente para {self.titular} pagar a conta de {self.tipo_conta}.")
+            print(f"Saldo atual: R${saldo[self.titular]:.2f}, Valor da conta: R${self.valor:.2f}")
+
+class luz(Conta):
+    def __init__(self, titular, valor):
+        # Chama o construtor da classe mãe (Conta)
+        super().__init__(titular, valor, "luz")
+
+class agua(Conta):
+    def __init__(self, titular, valor):
+        super().__init__(titular, valor, "água")
+
+class internet(Conta):
+    def __init__(self, titular, valor):
+        super().__init__(titular, valor, "internet")
+
+# --- Exemplo de uso ---
+conta_luz_joao = luz("Joao", 75.50)
+conta_luz_joao.pagar_conta()
+
+print("-" * 20)
+
+conta_agua_maria = agua("Maria", 300.00) # Valor maior que o saldo
+conta_agua_maria.pagar_conta()
+
+        
